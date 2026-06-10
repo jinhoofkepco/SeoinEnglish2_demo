@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "u02_school",
+  "title": "At School",
+  "level": "A1",
+  "words": [
+    {
+      "id": "w_library",
+      "text": "library",
+      "meaningKo": "도서관",
+      "emoji": "📚",
+      "example": "I read books in the library.",
+      "similarWords": ["reading room", "book room"]
+    },
+    {
+      "id": "w_quiet",
+      "text": "quiet",
+      "meaningKo": "조용한",
+      "emoji": "🤫",
+      "example": "The library is quiet.",
+      "similarWords": ["silent", "calm", "peaceful"]
+    }
+  ],
+  "comic": {
+    "panels": [
+      {
+        "id": "p1",
+        "speaker": "Jin",
+        "text": "I read books in the library.",
+        "emojiScene": "🧑 📚 🏫",
+        "focusWordIds": ["w_library"]
+      },
+      {
+        "id": "p2",
+        "speaker": "Teacher",
+        "text": "Please be quiet.",
+        "emojiScene": "👩‍🏫 🤫 ✨",
+        "focusWordIds": ["w_quiet"]
+      }
+    ]
+  },
+  "passage": {
+    "id": "passage_01",
+    "title": "The Library",
+    "text": "Jin goes to the library. He reads a book. The room is quiet.",
+    "sentences": [
+      "Jin goes to the library.",
+      "He reads a book.",
+      "The room is quiet."
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "text": "Jin goes to the library.",
+        "meaningKo": "진은 도서관에 간다."
+      },
+      {
+        "id": "c2",
+        "text": "He reads a book.",
+        "meaningKo": "그는 책을 읽는다."
+      },
+      {
+        "id": "c3",
+        "text": "The room is quiet.",
+        "meaningKo": "그 방은 조용하다."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Where does Jin go?",
+        "choices": ["The library", "The park", "The kitchen"],
+        "answer": "The library"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "type": "word_comic",
+      "panelIds": ["p1", "p2"]
+    },
+    {
+      "id": "s2",
+      "type": "voice_explain",
+      "targetType": "word",
+      "targetId": "w_library",
+      "promptTemplateId": "word_basic"
+    },
+    {
+      "id": "s3",
+      "type": "similar_word_card",
+      "wordId": "w_quiet",
+      "answer": "silent",
+      "choices": ["loud", "silent", "dirty", "fast"]
+    },
+    {
+      "id": "s4",
+      "type": "shadowing",
+      "passageId": "passage_01"
+    },
+    {
+      "id": "s5",
+      "type": "simple_question",
+      "questionIds": ["q1"]
+    },
+    {
+      "id": "s6",
+      "type": "chunk_interpret",
+      "chunkIds": ["c1", "c2", "c3"]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "u01_restaurant",
+  "title": "At a Restaurant",
+  "level": "A2",
+  "words": [
+    {
+      "id": "w_order",
+      "text": "order",
+      "meaningKo": "주문하다",
+      "emoji": "🧾",
+      "example": "I want to order pasta.",
+      "similarWords": ["request", "ask for", "command"]
+    },
+    {
+      "id": "w_delicious",
+      "text": "delicious",
+      "meaningKo": "맛있는",
+      "emoji": "😋",
+      "example": "This soup is delicious.",
+      "similarWords": ["tasty", "yummy", "flavorful"]
+    },
+    {
+      "id": "w_bill",
+      "text": "bill",
+      "meaningKo": "계산서",
+      "emoji": "🧾",
+      "example": "Can I have the bill, please?",
+      "similarWords": ["check", "receipt", "invoice"]
+    }
+  ],
+  "comic": {
+    "panels": [
+      {
+        "id": "p1",
+        "speaker": "Mina",
+        "text": "I want to order pasta.",
+        "emojiScene": "👩‍🦰 ➜ 🧾 ➜ 🍝",
+        "focusWordIds": ["w_order"]
+      },
+      {
+        "id": "p2",
+        "speaker": "Waiter",
+        "text": "Great choice! It is delicious.",
+        "emojiScene": "👨‍🍳 ✨ 😋",
+        "focusWordIds": ["w_delicious"]
+      },
+      {
+        "id": "p3",
+        "speaker": "Mina",
+        "text": "Can I have the bill, please?",
+        "emojiScene": "🙋‍♀️ 🧾 💳",
+        "focusWordIds": ["w_bill"]
+      }
+    ]
+  },
+  "passage": {
+    "id": "passage_01",
+    "title": "Lunch Time",
+    "text": "Mina goes to a restaurant. She wants to order pasta. The pasta is delicious. After lunch, she asks for the bill.",
+    "sentences": [
+      "Mina goes to a restaurant.",
+      "She wants to order pasta.",
+      "The pasta is delicious.",
+      "After lunch, she asks for the bill."
+    ],
+    "chunks": [
+      {
+        "id": "c1",
+        "text": "Mina goes to a restaurant.",
+        "meaningKo": "미나는 식당에 간다."
+      },
+      {
+        "id": "c2",
+        "text": "She wants to order pasta.",
+        "meaningKo": "그녀는 파스타를 주문하고 싶어 한다."
+      },
+      {
+        "id": "c3",
+        "text": "The pasta is delicious.",
+        "meaningKo": "그 파스타는 맛있다."
+      },
+      {
+        "id": "c4",
+        "text": "After lunch, she asks for the bill.",
+        "meaningKo": "점심 후에 그녀는 계산서를 요청한다."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "What does Mina want to order?",
+        "choices": ["Pasta", "Coffee", "Cake"],
+        "answer": "Pasta"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "type": "word_comic",
+      "panelIds": ["p1", "p2", "p3"]
+    },
+    {
+      "id": "s2",
+      "type": "voice_explain",
+      "targetType": "word",
+      "targetId": "w_order",
+      "promptTemplateId": "word_basic"
+    },
+    {
+      "id": "s3",
+      "type": "similar_word_card",
+      "wordId": "w_delicious",
+      "answer": "tasty",
+      "choices": ["noisy", "tasty", "empty", "late"]
+    },
+    {
+      "id": "s4",
+      "type": "shadowing",
+      "passageId": "passage_01"
+    },
+    {
+      "id": "s5",
+      "type": "simple_question",
+      "questionIds": ["q1"]
+    },
+    {
+      "id": "s6",
+      "type": "chunk_interpret",
+      "chunkIds": ["c1", "c2", "c3", "c4"]
+    }
+  ]
+}

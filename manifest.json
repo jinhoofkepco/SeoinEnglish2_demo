@@ -1,0 +1,18 @@
+{
+  "lessons": [
+    {
+      "id": "u01_restaurant",
+      "title": "At a Restaurant",
+      "level": "A2",
+      "file": "lessons/u01_restaurant.json",
+      "summary": "주문하기, 맛 표현, 계산서 요청"
+    },
+    {
+      "id": "u02_school",
+      "title": "At School",
+      "level": "A1",
+      "file": "lessons/u02_school.json",
+      "summary": "도서관, 조용함, 학교 지문"
+    }
+  ]
+}

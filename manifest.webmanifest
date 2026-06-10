@@ -1,0 +1,16 @@
+{
+  "name": "Emoji English Demo",
+  "short_name": "EnglishDemo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101828",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

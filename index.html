@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="Emoji English tablet-style mobile demo" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Emoji English Demo v2</title>
+</head>
+<body>
+  <main class="app-shell" aria-label="Emoji English demo app">
+    <div class="status-bar"></div>
+    <header class="app-header">
+      <div class="header-row">
+        <div>
+          <h1 class="app-title" id="headerTitle">Emoji English</h1>
+          <p class="app-subtitle" id="headerSubtitle">JSON 단원 선택 → 독립 Step → 공통 하단 CTA</p>
+        </div>
+        <div class="badge" id="headerBadge">Demo v2</div>
+      </div>
+      <div class="step-progress">
+        <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-caption">
+          <span id="progressLeft">0/0 step</span>
+          <span id="progressRight">새 단원</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <section class="screen active" id="screen-lessons">
+        <div class="card glass-card">
+          <h2 class="section-title">단원 선택</h2>
+          <p class="section-desc">여러 JSON 단원 중 하나를 선택하면 같은 LessonPlayer가 step 배열을 순서대로 실행합니다. 각 Step은 완료 신호만 보내고, 다음 이동은 공통 하단 버튼이 담당합니다.</p>
+          <div class="lesson-list" id="lessonList"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">이번 수정 반영점</h2>
+          <p class="section-desc" style="margin-bottom:0;">공통 하단 CTA, Step 완료 조건, 마스터 모드 학습 흔적 검토, 태블릿형 카드 UI/버튼 디자인을 반영했습니다.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-player">
+        <div class="player-top">
+          <div>
+            <div class="pill" id="playerStepPill">Step</div>
+            <h2 class="section-title" id="playerLessonTitle" style="margin:8px 0 0;">Lesson</h2>
+          </div>
+          <div class="pill success" id="stepCounter">1 / 6</div>
+        </div>
+        <div class="card step-card" id="playerBody"></div>
+        <div class="common-step-footer" aria-label="공통 Step 이동 버튼 영역">
+          <button class="btn gray" id="prevStepBtn">← 이전</button>
+          <div class="cta-stack">
+            <button class="btn primary block" id="nextStepBtn">다음 단계로 가기</button>
+            <div class="cta-helper">
+              <span id="stepCtaStatus">학습 내용을 완료하면 버튼이 활성화됩니다.</span>
+              <strong id="stepCtaRule">공통 CTA</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-architecture">
+        <div class="card">
+          <h2 class="section-title">전체 구조도</h2>
+          <p class="section-desc">기능끼리 직접 이동하지 않고, LessonPlayer가 Step을 렌더링하고 공통 CTA가 다음 순서를 제어합니다. 마스터 모드는 TraceRepository만 읽는 별도 기능으로 분리됩니다.</p>
+          <div id="architectureBody"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">현재 플레이어 상태</h2>
+          <p class="section-desc">실제 앱에서는 ViewModel + ProgressRepository + TraceRepository가 관리할 상태입니다.</p>
+          <div id="stateBody"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-json">
+        <div class="card">
+          <h2 class="section-title">현재 단원 JSON</h2>
+          <p class="section-desc">이 JSON 하나가 만화, 단어카드, 쉐도잉, 질문, 청크 해석의 뼈대를 제공합니다.</p>
+          <pre class="code-box" id="jsonBody"></pre>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-master">
+        <div class="card glass-card">
+          <h2 class="section-title">마스터 모드</h2>
+          <p class="section-desc">추후 비밀번호로 접근하도록 만들 영역입니다. 현재 데모에서는 선생님이 학생의 단원별 학습 흔적을 검토하는 화면 구조를 보여줍니다.</p>
+          <div id="masterBody"></div>
+        </div>
+      </section>
+    </section>
+
+    <nav class="bottom-nav" aria-label="bottom navigation">
+      <button class="nav-btn active" data-tab="lessons"><span class="icon">📚</span><span>단원</span></button>
+      <button class="nav-btn" data-tab="player"><span class="icon">▶️</span><span>플레이어</span></button>
+      <button class="nav-btn" data-tab="architecture"><span class="icon">🧱</span><span>구조도</span></button>
+      <button class="nav-btn" data-tab="json"><span class="icon">{ }</span><span>JSON</span></button>
+      <button class="nav-btn" data-tab="master"><span class="icon">🧑‍🏫</span><span>마스터</span></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
