@@ -477,6 +477,15 @@ button:focus-visible, input:focus-visible {
 .chunk-item.open .chunk-ko { display: block; }
 
 .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+.voice-action-row {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+}
+.voice-action-row .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .btn {
   min-height: 48px;
   border-radius: 17px;
@@ -699,5 +708,9 @@ mark { background:#fef3c7; border-radius:6px; padding:0 3px; }
   .common-step-footer { grid-template-columns: 96px minmax(0, 1fr); padding: 10px; border-radius: 22px; }
   .cta-helper { display: block; }
   .btn { min-height: 46px; padding-left: 11px; padding-right: 11px; }
+  .voice-action-row { flex-direction: column; }
+  .voice-action-row .btn { width: 100%; min-height: 50px; }
+  .voice-gateway-panel { padding: 12px; }
+  .voice-prompt-box { min-height: 92px; }
   .nav-btn { font-size: 10px; }
 }

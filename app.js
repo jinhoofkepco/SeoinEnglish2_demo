@@ -580,6 +580,10 @@ function renderVoiceExplain(step, lesson) {
         <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
     </div>
+    <div class="btn-row voice-action-row">
+      <button class="btn secondary" data-action="voice-open">🎙 GPT Voice 열기</button>
+      <button class="btn ${done ? 'success' : 'primary'}" data-action="voice-complete">${done ? '설명 완료됨' : '설명 들었어요'}</button>
+    </div>
     <div class="voice-gateway-panel ${voiceSession?.status === 'opened' ? 'opened' : ''}">
       <div class="voice-gateway-head">
         <div>
@@ -593,10 +597,6 @@ function renderVoiceExplain(step, lesson) {
         <textarea class="voice-prompt-box" id="voicePromptBox" readonly>${escapeHtml(voiceSession.prompt || prompt)}</textarea>
         <a class="btn secondary block voice-manual-link" href="${escapeHtml(voiceSession.url || chatGptUrl)}" target="_blank" rel="noopener">ChatGPT 다시 열기</a>
       ` : ''}
-    </div>
-    <div class="btn-row">
-      <button class="btn secondary" data-action="voice-open">🎙 GPT Voice 열기</button>
-      <button class="btn ${done ? 'success' : 'primary'}" data-action="voice-complete">${done ? '설명 완료됨' : '설명 들었어요'}</button>
     </div>
   `;
 }

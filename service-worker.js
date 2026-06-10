@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emoji-english-demo-v2-voice-gateway';
+const CACHE_NAME = 'emoji-english-demo-v2-voice-buttons';
 const ASSETS = [
   './',
   './index.html',
