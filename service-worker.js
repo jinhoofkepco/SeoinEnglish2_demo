@@ -1,9 +1,9 @@
-const CACHE_NAME = 'emoji-english-demo-v2-voice-buttons';
+const CACHE_NAME = 'emoji-english-demo-v2-voice-panel-actions';
 const ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=voice-panel-actions',
+  './app.js?v=voice-panel-actions',
   './manifest.json',
   './manifest.webmanifest',
   './assets/icon.svg',
@@ -17,9 +17,29 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', event => {
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+  const request = event.request;
+  const networkFirst = request.mode === 'navigate' || ['script', 'style'].includes(request.destination);
+
+  if (networkFirst) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
 });

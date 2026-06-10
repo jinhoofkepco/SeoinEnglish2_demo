@@ -580,10 +580,6 @@ function renderVoiceExplain(step, lesson) {
         <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
     </div>
-    <div class="btn-row voice-action-row">
-      <button class="btn secondary" data-action="voice-open">🎙 GPT Voice 열기</button>
-      <button class="btn ${done ? 'success' : 'primary'}" data-action="voice-complete">${done ? '설명 완료됨' : '설명 들었어요'}</button>
-    </div>
     <div class="voice-gateway-panel ${voiceSession?.status === 'opened' ? 'opened' : ''}">
       <div class="voice-gateway-head">
         <div>
@@ -591,6 +587,10 @@ function renderVoiceExplain(step, lesson) {
           <span>${voiceSession ? '프롬프트가 저장되었습니다. 새 탭이 안 열렸다면 아래 링크를 누르세요.' : '버튼을 누르면 프롬프트를 복사하고 ChatGPT를 새 탭으로 엽니다.'}</span>
         </div>
         <span class="pill ${voiceSession ? 'success' : 'gray'}">${voiceSession ? 'Ready' : 'Waiting'}</span>
+      </div>
+      <div class="btn-row voice-action-row">
+        <button class="btn secondary" data-action="voice-open">🎙 GPT Voice 열기</button>
+        <button class="btn ${done ? 'success' : 'primary'}" data-action="voice-complete">${done ? '설명 완료됨' : '설명 들었어요'}</button>
       </div>
       ${voiceSession ? `
         <label class="voice-prompt-label" for="voicePromptBox">전달할 프롬프트</label>
