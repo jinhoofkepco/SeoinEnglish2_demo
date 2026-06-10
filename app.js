@@ -340,6 +340,7 @@ const STORAGE = {
   currentStepIndex: 'emojiDemo.v2.currentStepIndex',
   results: 'emojiDemo.v2.results',
   traces: 'emojiDemo.v2.traces',
+  voiceGateway: 'emojiDemo.v2.voiceGateway',
   masterUnlocked: 'emojiDemo.v2.masterUnlocked'
 };
 
@@ -351,6 +352,7 @@ const state = {
   currentStepIndex: Number(localStorage.getItem(STORAGE.currentStepIndex) || 0),
   results: safeParse(localStorage.getItem(STORAGE.results), {}),
   traces: safeParse(localStorage.getItem(STORAGE.traces), {}),
+  voiceGateway: safeParse(localStorage.getItem(STORAGE.voiceGateway), {}),
   masterUnlocked: safeParse(localStorage.getItem(STORAGE.masterUnlocked), false),
   studentId: 'demo_student_01',
   studentName: 'Demo Student',
@@ -424,6 +426,7 @@ function saveState() {
   localStorage.setItem(STORAGE.currentStepIndex, String(state.currentStepIndex));
   localStorage.setItem(STORAGE.results, JSON.stringify(state.results));
   localStorage.setItem(STORAGE.traces, JSON.stringify(state.traces));
+  localStorage.setItem(STORAGE.voiceGateway, JSON.stringify(state.voiceGateway));
   localStorage.setItem(STORAGE.masterUnlocked, JSON.stringify(state.masterUnlocked));
 }
 
@@ -557,12 +560,15 @@ function renderVoiceExplain(step, lesson) {
   const isChunk = step.targetType === 'chunk';
   const done = isStepComplete(lesson, step);
   const openCount = actionCount(lesson.lessonId, step.id, 'voice_open');
+  const voiceSession = getVoiceGatewaySession(lesson.lessonId, step.id);
+  const prompt = buildVoicePrompt(step, target);
+  const chatGptUrl = buildChatGptUrl(prompt);
   return `
     <h2 class="step-title">GPT Voice 설명 연결</h2>
-    <p class="step-subtitle">VoiceExplainStep은 VoiceGateway만 호출합니다. WebView/Custom Tab/Realtime API 구현은 나중에 교체 가능합니다.</p>
-    <div class="step-rule"><span>✅</span><div><strong>완료 조건</strong><br>GPT Voice 연결을 시뮬레이션한 뒤 “설명 들었어요”를 누르면 공통 하단 CTA가 활성화됩니다.</div></div>
+    <p class="step-subtitle">VoiceExplainStep은 VoiceGateway만 호출합니다. 지금 데모에서는 프롬프트 복사와 ChatGPT 열기를 담당하고, 나중에 WebView/Custom Tab/Realtime API로 교체할 수 있습니다.</p>
+    <div class="step-rule"><span>✅</span><div><strong>완료 조건</strong><br>GPT Voice를 열어 설명을 들은 뒤 “설명 들었어요”를 누르면 공통 하단 CTA가 활성화됩니다.</div></div>
     <div class="voice-window">
-      <div class="voice-topbar"><span>VoiceGateway Demo</span><span>${openCount}회 연결</span></div>
+      <div class="voice-topbar"><span>VoiceGateway</span><span>${openCount}회 실행</span></div>
       <div class="voice-body">
         <div class="voice-word">${escapeHtml(isChunk ? 'Chunk' : target.text)}</div>
         <div class="voice-meaning">${escapeHtml(isChunk ? target.text : target.meaningKo)}</div>
@@ -573,6 +579,20 @@ function renderVoiceExplain(step, lesson) {
         </div>
         <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
+    </div>
+    <div class="voice-gateway-panel ${voiceSession?.status === 'opened' ? 'opened' : ''}">
+      <div class="voice-gateway-head">
+        <div>
+          <strong>${voiceSession ? 'ChatGPT 실행 준비됨' : '휴대폰 확인 흐름'}</strong>
+          <span>${voiceSession ? '프롬프트가 저장되었습니다. 새 탭이 안 열렸다면 아래 링크를 누르세요.' : '버튼을 누르면 프롬프트를 복사하고 ChatGPT를 새 탭으로 엽니다.'}</span>
+        </div>
+        <span class="pill ${voiceSession ? 'success' : 'gray'}">${voiceSession ? 'Ready' : 'Waiting'}</span>
+      </div>
+      ${voiceSession ? `
+        <label class="voice-prompt-label" for="voicePromptBox">전달할 프롬프트</label>
+        <textarea class="voice-prompt-box" id="voicePromptBox" readonly>${escapeHtml(voiceSession.prompt || prompt)}</textarea>
+        <a class="btn secondary block voice-manual-link" href="${escapeHtml(voiceSession.url || chatGptUrl)}" target="_blank" rel="noopener">ChatGPT 다시 열기</a>
+      ` : ''}
     </div>
     <div class="btn-row">
       <button class="btn secondary" data-action="voice-open">🎙 GPT Voice 열기</button>
@@ -691,13 +711,13 @@ function bindStepEvents(step, lesson) {
 
   $all('[data-action="voice-open"]').forEach(btn => btn.addEventListener('click', () => {
     const target = resolveVoiceTarget(step, lesson);
-    const prompt = step.targetType === 'word'
-      ? `Explain the word ${target.text} in simple Korean and ask me to repeat: ${target.example}`
-      : `Explain this chunk in Korean and read it slowly: ${target.text}`;
-    addTrace(lesson.lessonId, step.id, 'voice_open', { targetType: step.targetType, targetId: step.targetId, text: target.text });
-    navigator.clipboard?.writeText(prompt)
-      .then(() => toast('프롬프트를 클립보드에 복사했습니다.'))
-      .catch(() => toast('GPT Voice 연결을 시뮬레이션했습니다.'));
+    const session = openVoiceGateway(lesson, step, target);
+    addTrace(lesson.lessonId, step.id, 'voice_open', {
+      targetType: step.targetType,
+      targetId: step.targetId,
+      text: target.text,
+      gatewayUrl: session.url
+    });
     renderAll();
   }));
 
@@ -1201,6 +1221,74 @@ function resolveVoiceTarget(step, lesson) {
   if (step.targetType === 'word') return lesson.words.find(w => w.id === step.targetId);
   if (step.targetType === 'chunk') return lesson.passage.chunks.find(c => c.id === step.targetId);
   return lesson.passage;
+}
+
+function buildVoicePrompt(step, target = {}) {
+  if (step.targetType === 'word') {
+    return [
+      `Explain the English word "${target.text || ''}" to a Korean elementary student.`,
+      `Korean meaning: ${target.meaningKo || ''}`,
+      `Example sentence: ${target.example || ''}`,
+      'Use simple Korean, read the English word slowly, and ask me to repeat it once.'
+    ].join('\n');
+  }
+  if (step.targetType === 'chunk') {
+    return [
+      'Explain this English chunk to a Korean elementary student.',
+      `Chunk: ${target.text || ''}`,
+      `Korean meaning: ${target.meaningKo || ''}`,
+      'Read the chunk slowly, explain it in simple Korean, and ask me to repeat it once.'
+    ].join('\n');
+  }
+  return 'Explain this lesson in simple Korean and ask one short speaking practice question.';
+}
+
+function buildChatGptUrl(prompt) {
+  return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+}
+
+function getVoiceGatewaySession(lessonId, stepId) {
+  return state.voiceGateway?.[lessonId]?.[stepId] || null;
+}
+
+function setVoiceGatewaySession(lessonId, stepId, session) {
+  state.voiceGateway[lessonId] = state.voiceGateway[lessonId] || {};
+  state.voiceGateway[lessonId][stepId] = session;
+}
+
+function openVoiceGateway(lesson, step, target) {
+  const prompt = buildVoicePrompt(step, target);
+  const url = buildChatGptUrl(prompt);
+  const opened = window.open(url, '_blank', 'noopener');
+  const session = {
+    status: opened ? 'opened' : 'blocked',
+    prompt,
+    url,
+    targetType: step.targetType,
+    targetId: step.targetId,
+    text: target?.text || '',
+    openedAt: new Date().toISOString()
+  };
+  setVoiceGatewaySession(lesson.lessonId, step.id, session);
+  copyText(prompt).then(copied => {
+    if (opened && copied) toast('ChatGPT를 열고 프롬프트를 복사했습니다.');
+    else if (opened) toast('ChatGPT를 열었습니다. 화면의 프롬프트를 사용하세요.');
+    else if (copied) toast('프롬프트를 복사했습니다. 화면의 ChatGPT 링크를 누르세요.');
+    else toast('화면의 프롬프트와 ChatGPT 링크를 사용하세요.');
+  });
+  return session;
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (error) {
+    return false;
+  }
+  return false;
 }
 
 function highlightWords(text, wordIds, lesson) {

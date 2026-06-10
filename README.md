@@ -18,7 +18,7 @@
 - Step Player: JSON의 `steps` 배열 순서대로 진행
 - 공통 하단 CTA: 완료 조건 충족 후 활성화
 - 단어 이모티콘 만화
-- GPT Voice 설명 연결 시뮬레이션
+- GPT Voice 설명 연결 Gateway: 프롬프트 복사 + ChatGPT 새 탭 열기
 - 비슷한 단어 카드 고르기
 - 지문 쉐도잉 시뮬레이션
 - 지문 간단 질문
