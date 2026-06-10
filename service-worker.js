@@ -1,9 +1,9 @@
-const CACHE_NAME = 'emoji-english-demo-v2-voice-panel-actions';
+const CACHE_NAME = 'emoji-english-demo-v2-layout-safe';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=voice-panel-actions',
-  './app.js?v=voice-panel-actions',
+  './style.css?v=layout-safe',
+  './app.js?v=layout-safe',
   './manifest.json',
   './manifest.webmanifest',
   './assets/icon.svg',

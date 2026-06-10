@@ -29,6 +29,7 @@
   --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.08);
   --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.06);
   --nav-height: 78px;
+  --step-footer-clearance: 132px;
   color-scheme: light;
 }
 
@@ -286,6 +287,7 @@ button:focus-visible, input:focus-visible {
 .pill.danger { background: var(--danger-soft); color: #b42318; }
 
 .step-card { min-height: 520px; }
+#playerBody { margin-bottom: var(--step-footer-clearance); }
 .step-title {
   margin: 0;
   font-size: clamp(24px, 4vw, 32px);
@@ -702,11 +704,18 @@ mark { background:#fef3c7; border-radius:6px; padding:0 3px; }
   .common-step-footer { grid-template-columns: 140px minmax(0, 1fr); }
 }
 
+@media (max-width: 560px) {
+  :root { --step-footer-clearance: 108px; }
+  .common-step-footer { padding: 10px; }
+  .cta-helper { display: none; }
+}
+
 @media (max-width: 420px) {
+  :root { --step-footer-clearance: 96px; }
   .content { padding-left: 12px; padding-right: 12px; }
   .app-header { padding-left: 16px; padding-right: 16px; }
   .common-step-footer { grid-template-columns: 96px minmax(0, 1fr); padding: 10px; border-radius: 22px; }
-  .cta-helper { display: block; }
+  .cta-helper { display: none; }
   .btn { min-height: 46px; padding-left: 11px; padding-right: 11px; }
   .voice-action-row { flex-direction: column; }
   .voice-action-row .btn { width: 100%; min-height: 50px; }
